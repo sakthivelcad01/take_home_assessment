@@ -1,0 +1,23 @@
+<main><h1>Machine production tracker</h1>
+<!-- Choose the machine and date to show in the table. -->
+<form [formGroup]="filters"><fieldset [disabled]="busy"><legend>View production</legend>
+<label>Machine<select formControlName="machineId"><option *ngFor="let m of machines">{{m}}</option></select></label>
+<label>Shift date<input type="date" formControlName="shiftDate"></label></fieldset></form>
+<!-- Show the error message from the server here. -->
+<p role="alert" *ngIf="error">{{error}}</p>
+<section><h2>Hourly entries</h2>
+<p *ngIf="loading">Loading entries…</p>
+<p *ngIf="!rows.length && !loading && !error">No entries for this selection.</p>
+<!-- Each row shows one hour. Its buttons edit or delete that entry. -->
+<div class="scroll" *ngIf="rows.length"><table><thead><tr><th>Hour</th><th>Produced</th><th>Rejected</th><th>Actions</th></tr></thead>
+<tbody><tr *ngFor="let row of rows"><td>{{row.hour | number:'2.0-0'}}:00</td><td>{{row.producedQty}}</td><td>{{row.rejectedQty}}</td>
+<td><button [disabled]="busy" (click)="edit(row)">Edit</button> <button [disabled]="busy" (click)="remove(row)">Delete</button></td></tr></tbody></table></div></section>
+<!-- Use one form for both adding a new entry and editing a saved one. -->
+<form [formGroup]="form" (ngSubmit)="save()"><fieldset [disabled]="busy"><legend>{{editing ? 'Edit entry' : 'Add entry'}}</legend>
+<label>Machine<select formControlName="machineId"><option *ngFor="let m of machines">{{m}}</option></select></label>
+<label>Shift date<input type="date" formControlName="shiftDate"></label>
+<label>Hour<input type="number" min="0" max="23" formControlName="hour"></label>
+<label>Produced quantity<input type="number" min="0" formControlName="producedQty"></label>
+<label>Rejected quantity<input type="number" min="0" formControlName="rejectedQty"></label>
+<button class="primary" [disabled]="form.invalid || busy">{{editing ? 'Save changes' : 'Add entry'}}</button>
+<button type="button" *ngIf="editing" (click)="reset()">Cancel</button></fieldset></form></main>

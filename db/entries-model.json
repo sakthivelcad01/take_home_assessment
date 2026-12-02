@@ -1,0 +1,180 @@
+{
+  "ModelName": "MachineProduction",
+  "ModelMetadata": {
+    "Author": "Sakthivel",
+    "DateCreated": "Dec 02, 2026, 12:00 PM",
+    "DateLastModified": "Dec 02, 2026, 12:00 PM",
+    "Description": "Hourly production counts",
+    "AWSService": "Amazon DynamoDB",
+    "Version": "3.0"
+  },
+  "DataModel": [
+    {
+      "TableName": "Entries",
+      "KeyAttributes": {
+        "PartitionKey": {
+          "AttributeName": "machineDate",
+          "AttributeType": "S"
+        },
+        "SortKey": {
+          "AttributeName": "hour",
+          "AttributeType": "N"
+        }
+      },
+      "NonKeyAttributes": [
+        {
+          "AttributeName": "entryId",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "machineId",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "shiftDate",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "producedQty",
+          "AttributeType": "N"
+        },
+        {
+          "AttributeName": "rejectedQty",
+          "AttributeType": "N"
+        }
+      ],
+      "GlobalSecondaryIndexes": [
+        {
+          "IndexName": "ByEntryId",
+          "KeyAttributes": {
+            "PartitionKey": {
+              "AttributeName": "entryId",
+              "AttributeType": "S"
+            }
+          },
+          "Projection": {
+            "ProjectionType": "ALL"
+          }
+        }
+      ],
+      "TableData": [
+        {
+          "machineDate": {
+            "S": "IMM-01#2026-12-01"
+          },
+          "hour": {
+            "N": "9"
+          },
+          "entryId": {
+            "S": "557c106e-ec6c-471e-b083-7cf940000000"
+          },
+          "machineId": {
+            "S": "IMM-01"
+          },
+          "shiftDate": {
+            "S": "2026-12-01"
+          },
+          "producedQty": {
+            "N": "500"
+          },
+          "rejectedQty": {
+            "N": "0"
+          }
+        },
+        {
+          "machineDate": {
+            "S": "IMM-01#2026-12-01"
+          },
+          "hour": {
+            "N": "10"
+          },
+          "entryId": {
+            "S": "557c106e-ec6c-471e-b083-7cf940000001"
+          },
+          "machineId": {
+            "S": "IMM-01"
+          },
+          "shiftDate": {
+            "S": "2026-12-01"
+          },
+          "producedQty": {
+            "N": "501"
+          },
+          "rejectedQty": {
+            "N": "1"
+          }
+        },
+        {
+          "machineDate": {
+            "S": "IMM-02#2026-12-01"
+          },
+          "hour": {
+            "N": "11"
+          },
+          "entryId": {
+            "S": "557c106e-ec6c-471e-b083-7cf940000002"
+          },
+          "machineId": {
+            "S": "IMM-02"
+          },
+          "shiftDate": {
+            "S": "2026-12-01"
+          },
+          "producedQty": {
+            "N": "502"
+          },
+          "rejectedQty": {
+            "N": "2"
+          }
+        },
+        {
+          "machineDate": {
+            "S": "IMM-03#2026-12-01"
+          },
+          "hour": {
+            "N": "12"
+          },
+          "entryId": {
+            "S": "557c106e-ec6c-471e-b083-7cf940000003"
+          },
+          "machineId": {
+            "S": "IMM-03"
+          },
+          "shiftDate": {
+            "S": "2026-12-01"
+          },
+          "producedQty": {
+            "N": "503"
+          },
+          "rejectedQty": {
+            "N": "3"
+          }
+        },
+        {
+          "machineDate": {
+            "S": "IMM-01#2026-12-02"
+          },
+          "hour": {
+            "N": "13"
+          },
+          "entryId": {
+            "S": "557c106e-ec6c-471e-b083-7cf940000004"
+          },
+          "machineId": {
+            "S": "IMM-01"
+          },
+          "shiftDate": {
+            "S": "2026-12-02"
+          },
+          "producedQty": {
+            "N": "504"
+          },
+          "rejectedQty": {
+            "N": "4"
+          }
+        }
+      ],
+      "BillingMode": "PAY_PER_REQUEST"
+    }
+  ]
+}
